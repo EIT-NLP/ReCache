@@ -9,7 +9,7 @@ Run with the env that has matplotlib (e.g. beacon):
 
   conda activate beacon
   python plot_eval_gen_summary.py <path/to/eval_gen_results>
-  python plot_eval_gen_summary.py 8b/config_00/eval_gen_results
+  python plot_eval_gen_summary.py 17b/config_00/eval_gen_results
 
 Output:
   eval_gen_summary_trends.png in that directory.

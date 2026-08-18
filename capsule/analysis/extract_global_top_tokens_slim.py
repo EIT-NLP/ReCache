@@ -13,7 +13,7 @@ Run from repository root (recommended):
 Explicit output path:
   conda activate beacon
   python capsule/analysis/extract_global_top_tokens_slim.py capsule/masks/topk_tokens_all.json \\
-    -o capsule/configs/topk/topk_tokens_8b_backbone.json
+    -o capsule/configs/topk/topk_tokens_17b_backbone.json
 
 From this file's directory:
   conda activate beacon

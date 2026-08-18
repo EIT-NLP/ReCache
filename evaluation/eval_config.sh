@@ -4,7 +4,7 @@
 [ -z "$BASH" ] && exec /bin/bash "$0" "$@"
 
 # Capsule model JSON: first CLI arg, else CAPSULE_CONFIG env, else config_00 (path relative to capsule/, same as capsule/train_config.sh).
-# Checkpoint subdir matches MODEL_PATH basename (see capsule/train_config_poc.sh): Qwen3-8B -> 8b, Qwen3-1.7B -> 17b.
+# Checkpoint subdir matches MODEL_PATH basename (see capsule/train_config_poc.sh).
 # Set MODEL_PATH in evaluation/.env (or env); default /code/models/Qwen3-1.7B.
 # Optional CHECKPOINT_PATH: if set, used as full checkpoint directory (overrides CHECKPOINT_STEP and MODEL_PATH layout).
 # Examples (from evaluation/):
@@ -72,9 +72,6 @@ export MODEL_PATH
 MODEL_PATH_NORM="${MODEL_PATH%/}"
 MODEL_BASENAME=$(basename "$MODEL_PATH_NORM")
 case "$MODEL_BASENAME" in
-Qwen3-8B)
-    OUTPUT_SUBDIR=8b
-    ;;
 Qwen3-4B)
     OUTPUT_SUBDIR=4b
     ;;

@@ -74,7 +74,7 @@ CUDA_VISIBLE_DEVICES=0,1 \
 
 The training data should be in the ShareGPT-style format expected by the
 collators in `utils/data_conversion/`. The wrapper defaults to full-parameter
-training for Qwen3-1.7B and Qwen3-4B. For Qwen3-8B, it enables LoRA by default:
+training for Qwen3-1.7B and Qwen3-4B.
 
 ```bash
 MODEL_PATH=/path/to/Qwen3-4B \

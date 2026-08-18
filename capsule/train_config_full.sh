@@ -13,7 +13,6 @@
 # ENABLE_CAPSULE: unset -> False for config_00.json basename only, else True; or set True/False explicitly.
 # TRAIN_BY_STEPS: 1|true = --max_steps + save by steps; 0|false (default) = --num_train_epochs + save by epoch.
 # RESUME_FROM_CHECKPOINT: optional; unrelated to TRAIN_BY_STEPS / ENABLE_CAPSULE (set both as needed).
-# Qwen3-8B + LoRA (default): learning_rate=2e-5, NUM_TRAIN_EPOCHS=2 (override with LEARNING_RATE / NUM_TRAIN_EPOCHS).
 # configs/models/baseline/* + LoRA: --lora_extra_params from token.vocab_mode (new -> embed_tokens lm_head; virtual -> capsule_embed_tokens).
 
 # Load .env (read-only: do not export; script exports below)
@@ -91,11 +90,6 @@ export CAPSULE_EVAL_GEN_COMPUTE_METRICS=${CAPSULE_EVAL_GEN_COMPUTE_METRICS:-"0"}
 MODEL_PATH_NORM="${MODEL_PATH%/}"
 MODEL_BASENAME=$(basename "$MODEL_PATH_NORM")
 case "$MODEL_BASENAME" in
-Qwen3-8B)
-    MAX_LENGTH="${MAX_LENGTH:-2048}"
-    export APPLY_DECODER_LAYER_FREEZE=1
-    OUTPUT_SUBDIR=8b
-    ;;
 Qwen3-4B)
     MAX_LENGTH="${MAX_LENGTH:-2048}"
     unset APPLY_DECODER_LAYER_FREEZE
@@ -114,19 +108,8 @@ Qwen3-1.7B)
     ;;
 esac
 
-# Qwen3-8B: LoRA by default (override with LORA_TUNE=0|false).
 lora_args=()
 LORA_ENABLED=false
-if [[ "$MODEL_BASENAME" == "Qwen3-8B" ]]; then
-    _lora_tune="${LORA_TUNE:-True}"
-    case "$_lora_tune" in
-    1|true|True|yes|Yes)
-        lora_args=(--lora_tune True)
-        LORA_ENABLED=true
-        ;;
-    0|false|False|no|No) lora_args=(--lora_tune False) ;;
-    esac
-fi
 
 # LoRA training defaults (override via LEARNING_RATE / NUM_TRAIN_EPOCHS env).
 if [[ "$LORA_ENABLED" == true ]]; then
@@ -163,9 +146,6 @@ if [ "$NUM_GPUS" -eq 2 ] && [ "${DEEPSPEED_STAGE3:-0}" != "1" ]; then
     elif [[ "$MODEL_BASENAME" == "Qwen3-4B" ]]; then
         DEEPSPEED_CFG="data/deepspeed/stage2.json"
         echo "Using ZeRO-2 (stage2) for Qwen3-4B."
-    elif [[ "$MODEL_BASENAME" == "Qwen3-8B" ]]; then
-        DEEPSPEED_CFG="data/deepspeed/stage2.json"
-        echo "Using ZeRO-2 (stage2) for Qwen3-8B."
     else
         DEEPSPEED_CFG="data/deepspeed/stage2.json"
         echo "Using ZeRO-2 (stage2) for 2-GPU to avoid NCCL timeout. Set DEEPSPEED_STAGE3=1 to force ZeRO-2."
@@ -174,9 +154,6 @@ else
     if [[ "$MODEL_BASENAME" == "Qwen3-4B" ]]; then
         DEEPSPEED_CFG="data/deepspeed/stage3.json"
         echo "Using ZeRO-3 (stage3) for Qwen3-4B."
-    elif [[ "$MODEL_BASENAME" == "Qwen3-8B" ]]; then
-        DEEPSPEED_CFG="data/deepspeed/stage2-offload.json"
-        echo "Using ZeRO-2 (stage2-offload) for Qwen3-8B."
     else
         DEEPSPEED_CFG="${DEEPSPEED_CFG:-data/deepspeed/stage3.json}"
     fi

@@ -46,10 +46,8 @@ setup_logging()
 
 
 def _output_subdir_from_model_path(model_path: str) -> str:
-    """Match capsule/train_config_poc.sh: 8b / 17b / lowercased basename for checkpoints and results."""
+    """Match capsule/train_config_poc.sh checkpoint subdirectories."""
     base = Path(model_path.rstrip("/")).name
-    if base == "Qwen3-8B":
-        return "8b"
     if base == "Qwen3-1.7B":
         return "17b"
     return base.lower()
@@ -98,7 +96,7 @@ def main():
         "--output_dir",
         type=str,
         default=None,
-        help="Directory for evaluation JSON outputs. Default: results/v0_<8b|17b|...> from MODEL_PATH "
+        help="Directory for evaluation JSON outputs. Default: results/v0_<17b|4b|...> from MODEL_PATH "
         "(same basename rules as capsule/train_config_poc.sh).",
     )
     parser.add_argument(
@@ -176,7 +174,7 @@ def main():
                 cfg_tag = "config"
         args.kv_cache_dir = os.path.join(os.path.dirname(__file__), "..", "kv_cache", f"kv_cache_{cfg_tag}_{timestamp}")
     
-    # Results directory: explicit --output_dir, else MODEL_PATH -> results/v0_8b | v0_17b | ... (train_config_poc.sh)
+        # Results directory: explicit --output_dir, else MODEL_PATH -> results/v0_<model-size>.
     if args.output_dir:
         output_dir = Path(args.output_dir)
     else:
@@ -256,7 +254,7 @@ def main():
         # Mode: Evaluate dataset (default)
         if args.resume_from:
             resume_path = Path(args.resume_from)
-            # Always write/read resume artifacts under the evaluation output_dir (e.g. results/v0_8b)
+            # Always write/read resume artifacts under the evaluation output_dir.
             # unless user provided an absolute path.
             if not resume_path.is_absolute():
                 # Treat bare filenames and relative paths as relative to output_dir.

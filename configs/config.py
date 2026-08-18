@@ -8,7 +8,7 @@ load_dotenv(override=True)
 
 class Settings(BaseSettings):
     # Qwen3
-    QWEN_MODEL: str = os.environ.get("QWEN_MODEL", "/data/models/Qwen3-8B")
+    QWEN_MODEL: str = os.environ.get("QWEN_MODEL", "/data/models/Qwen3-1.7B")
     QWEN_URL: str = os.environ.get("QWEN_URL", "url")
     QWEN_KEY: Optional[str] = os.environ.get("QWEN_KEY", "")
     ORG_CONFIG: dict = {

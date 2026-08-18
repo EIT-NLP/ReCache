@@ -79,10 +79,6 @@ export CAPSULE_EVAL_GEN_COMPUTE_METRICS=${CAPSULE_EVAL_GEN_COMPUTE_METRICS:-"0"}
 MODEL_PATH_NORM="${MODEL_PATH%/}"
 MODEL_BASENAME=$(basename "$MODEL_PATH_NORM")
 case "$MODEL_BASENAME" in
-Qwen3-8B)
-    MAX_LENGTH="${MAX_LENGTH:-2048}"
-    export APPLY_DECODER_LAYER_FREEZE=1
-    ;;
 Qwen3-4B)
     MAX_LENGTH="${MAX_LENGTH:-2048}"
     unset APPLY_DECODER_LAYER_FREEZE
@@ -97,15 +93,7 @@ Qwen3-1.7B)
     ;;
 esac
 
-# Qwen3-8B: LoRA by default (override with LORA_TUNE=0|false).
 lora_args=()
-if [[ "$MODEL_BASENAME" == "Qwen3-8B" ]]; then
-    _lora_tune="${LORA_TUNE:-True}"
-    case "$_lora_tune" in
-    1|true|True|yes|Yes) lora_args=(--lora_tune True) ;;
-    0|false|False|no|No) lora_args=(--lora_tune False) ;;
-    esac
-fi
 
 if [ "$NUM_GPUS" -eq 2 ] && [ "${DEEPSPEED_STAGE3:-0}" != "1" ]; then
     if [[ "$MODEL_BASENAME" == "Qwen3-1.7B" ]]; then
@@ -114,9 +102,6 @@ if [ "$NUM_GPUS" -eq 2 ] && [ "${DEEPSPEED_STAGE3:-0}" != "1" ]; then
     elif [[ "$MODEL_BASENAME" == "Qwen3-4B" ]]; then
         DEEPSPEED_CFG="data/deepspeed/stage2.json"
         echo "Using ZeRO-2 (stage2) for Qwen3-4B."
-    elif [[ "$MODEL_BASENAME" == "Qwen3-8B" ]]; then
-        DEEPSPEED_CFG="data/deepspeed/stage2.json"
-        echo "Using ZeRO-2 (stage2) for Qwen3-8B."
     else
         DEEPSPEED_CFG="data/deepspeed/stage2.json"
         echo "Using ZeRO-2 (stage2) for 2-GPU to avoid NCCL timeout. Set DEEPSPEED_STAGE3=1 to force ZeRO-2."
@@ -125,9 +110,6 @@ else
     if [[ "$MODEL_BASENAME" == "Qwen3-4B" ]]; then
         DEEPSPEED_CFG="data/deepspeed/stage3.json"
         echo "Using ZeRO-3 (stage3) for Qwen3-4B."
-    elif [[ "$MODEL_BASENAME" == "Qwen3-8B" ]]; then
-        DEEPSPEED_CFG="data/deepspeed/stage2-offload.json"
-        echo "Using ZeRO-2 (stage2-offload) for Qwen3-8B."
     else
         DEEPSPEED_CFG="${DEEPSPEED_CFG:-data/deepspeed/stage3.json}"
     fi
@@ -140,7 +122,6 @@ else
 fi
 echo "DeepSpeed config: $DEEPSPEED_CFG"
 echo "MAX_LENGTH: $MAX_LENGTH"
-echo "APPLY_DECODER_LAYER_FREEZE (8B only): ${APPLY_DECODER_LAYER_FREEZE:-0}"
 echo "use_reentrant (gradient checkpointing): $USE_REENTRANT"
 if [[ ${#lora_args[@]} -gt 0 ]]; then
     echo "lora_tune: ${lora_args[1]}"

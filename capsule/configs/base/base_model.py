@@ -526,14 +526,14 @@ class SparseSummaryConfig(BaseModel):
         default="all",
         description=(
             "Layers that use the compression attention mask: 'all' or a list of layer indices. "
-            "Other layers use causal-only. Valid indices: 0 to num_hidden_layers - 1 (e.g. Qwen3-8B has 32 layers, so 0..31)."
+            "Other layers use causal-only. Valid indices range from 0 to num_hidden_layers - 1."
         ),
     )
     compression_heads: Optional[List[int] | Literal["all"]] = Field(
         default="all",
         description=(
             "Heads that use compression (within compression layers): 'all' or a list of head indices. "
-            "Other heads use causal-only. Valid indices: 0 to num_attention_heads - 1 (e.g. Qwen3-8B has 32 heads, so 0..31)."
+            "Other heads use causal-only. Valid indices range from 0 to num_attention_heads - 1."
         ),
     )
     layerwise_name_arg_keep_layers: Optional[List[int] | Literal["all"]] = Field(
@@ -746,4 +746,3 @@ SparseSummaryConfig(
 )
 
 """
-

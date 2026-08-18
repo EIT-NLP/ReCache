@@ -295,7 +295,6 @@ def main():
                 logger.debug(f"[SANITY CHECK] capsule emb std: {e_caps.std().item():.6f}")
                 logger.debug(f"[SANITY CHECK] ratio (beacon/token): {e_caps.std().item() / e_tok.std().item():.6f}")
 
-    # train_config_test.sh sets APPLY_DECODER_LAYER_FREEZE=1 only for Qwen3-8B.
     _apply_decoder_freeze_env = os.environ.get("APPLY_DECODER_LAYER_FREEZE", "").strip() in (
         "1",
         "true",

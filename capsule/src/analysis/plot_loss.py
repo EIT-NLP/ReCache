@@ -2,7 +2,7 @@
 """Plot train and eval loss vs epoch from trainer_state.json.
 Usage: python plot_loss.py <path/to/trainer_state.json>
 Output: train_eval_loss.png in the same directory as the JSON.
-python plot_loss.py 8b/config_00/checkpoint-154/trainer_state.json
+python plot_loss.py 17b/config_00/checkpoint-154/trainer_state.json
 """
 import json
 import sys
