@@ -7,6 +7,8 @@ retrieved tool and skill schemas. It constructs reusable resource-level
 key-value (KV) states, assigns resource-local positions for cache reuse, and
 reduces resource visibility through structural and semantic pruning.
 
+![ReCache method overview](assets/recache-method.png)
+
 ## Method
 
 ReCache contains three components:
