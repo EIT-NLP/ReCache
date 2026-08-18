@@ -131,10 +131,6 @@ utils/                   ShareGPT data conversion and collators
 requirements*.txt        Runtime and training dependencies
 ```
 
-The repository preserves the original v1.0.0 paths so existing launch scripts
-remain usable. The external training framework, raw datasets, checkpoints,
-and unrelated exploratory files are intentionally not vendored.
-
 ## Citation
 
 ```bibtex
