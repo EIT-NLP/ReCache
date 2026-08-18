@@ -1,6 +1,5 @@
-# ReCache
+# ReCache：Resource Reuse and Compression for Efficient Agentic Language Models
 
-[Paper (draft)](https://www.overleaf.com/read/jwrbmcnyvxch#c02b65)
 
 ReCache is a framework for efficient agentic language models with repeatedly
 retrieved tool and skill schemas. It constructs reusable resource-level
@@ -144,7 +143,7 @@ and unrelated exploratory files are intentionally not vendored.
   author  = {Fang, Yichu and Wei, Sitong and Hu, Haozhe and Shen, Xiaoyu},
   year    = {2026},
   note    = {Manuscript},
-  url     = {https://www.overleaf.com/read/jwrbmcnyvxch#c02b65}
+  url     = {}
 }
 ```
 
