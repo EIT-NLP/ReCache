@@ -1,0 +1,121 @@
+{
+  "scoring": "label_queries_sum_qk_to_key_layout",
+  "train_data": "/code/compression/dataset/dataset_v1/train/train_49424.json",
+  "checkpoint": "/code/models/Qwen3-4B",
+  "capsule_config_path": "configs/models/config_241.json",
+  "masked": true,
+  "json_top_k": 20,
+  "all_samples": true,
+  "num_dataset_rows": 49424,
+  "num_target_rows": 49424,
+  "n_ok": 49424,
+  "n_skip": 0,
+  "pooled_topk_rel_01": {
+    "count_gt": 10000,
+    "exact_decimals": 8,
+    "coarse_decimals": 2,
+    "num_source_values": 5106184,
+    "rows": [
+      {
+        "rel_01": 1.0,
+        "count": 183844,
+        "pool_stage": 1
+      },
+      {
+        "rel_01": 0.0,
+        "count": 80301,
+        "pool_stage": 1
+      },
+      {
+        "rel_01": 0.5,
+        "count": 13341,
+        "pool_stage": 1
+      },
+      {
+        "rel_01": 0.2,
+        "count": 11623,
+        "pool_stage": 1
+      },
+      {
+        "rel_01": 0.33333334,
+        "count": 11238,
+        "pool_stage": 1
+      },
+      {
+        "rel_01": 0.25,
+        "count": 10350,
+        "pool_stage": 1
+      },
+      {
+        "rel_01": 0.66666669,
+        "count": 10172,
+        "pool_stage": 1
+      },
+      {
+        "rel_01": 0.16666667,
+        "count": 10067,
+        "pool_stage": 1
+      },
+      {
+        "rel_01": 0.99,
+        "count": 129794,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.09,
+        "count": 101059,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.1,
+        "count": 97985,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.08,
+        "count": 95641,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.07,
+        "count": 92282,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.11,
+        "count": 91482,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.03,
+        "count": 90526,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.06,
+        "count": 89200,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.05,
+        "count": 88057,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.04,
+        "count": 80526,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.12,
+        "count": 80215,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.13,
+        "count": 79029,
+        "pool_stage": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "scoring": "label_queries_sum_qk_to_key_layout",
+  "train_data": "/home/fangyichu/compression/compression/dataset/dataset_v1/train/train_23885.json",
+  "checkpoint": "/home/fangyichu/compression/models/Qwen3-1.7B",
+  "capsule_config_path": "configs/models/config_241.json",
+  "masked": true,
+  "json_top_k": 20,
+  "all_samples": true,
+  "num_dataset_rows": 23885,
+  "num_target_rows": 23885,
+  "n_ok": 23885,
+  "n_skip": 0,
+  "pooled_topk_rel_01": {
+    "count_gt": 10000,
+    "exact_decimals": 8,
+    "coarse_decimals": 2,
+    "num_source_values": 2041480,
+    "rows": [
+      {
+        "rel_01": 1.0,
+        "count": 70746,
+        "pool_stage": 1
+      },
+      {
+        "rel_01": 0.0,
+        "count": 33926,
+        "pool_stage": 1
+      },
+      {
+        "rel_01": 0.09,
+        "count": 52396,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.08,
+        "count": 51278,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.06,
+        "count": 50428,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.07,
+        "count": 49844,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.1,
+        "count": 49471,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.99,
+        "count": 46075,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.11,
+        "count": 44668,
+        "pool_stage": 2
+      },
+      {
+        "rel_01": 0.05,
+        "count": 43593,
+        "pool_stage": 2
+      }
+    ]
+  }
+}

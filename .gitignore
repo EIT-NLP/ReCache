@@ -1,0 +1,23 @@
+# Local environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.env
+
+# Model and experiment artifacts
+checkpoints/
+outputs/
+results/
+kv_cache/
+wandb/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Local datasets and generated figures
+data/local/
+dataset/local/
+assets/generated/

@@ -1,0 +1,42 @@
+{
+  "enable_capsule": true,
+  "window_size": 2048,
+  "designated": {
+    "compress_tool_names": false,
+    "compress_arg_names": true,
+    "keep_subspan": true
+  },
+  "position": {
+    "per_tool_local_positions": true,
+    "enable_compression": true,
+    "tool_can_see_prefix": true,
+    "per_tool_self_attention": true
+  },
+  "capsule_token_source":"existing_token",
+  "existing_token_position":"every_subspan_last_n_tokens",
+  "existing_token_n": 1,
+  "existing_token_subspan_n": 10,
+  "capsule_unit": "interval",
+  "interval": {
+    "strategy": "pertool",
+    "mix": "sequence"
+  },
+  "token": {
+    "vocab_mode": "reuse",
+    "init_from": "reuse"
+  },
+  "insert": {
+    "window_stride": 2048,
+    "reference": "interval",
+    "rule": "interleave",
+    "count": 1
+  },
+  "visibility": {
+    "caps_to_raw": "local",
+    "raw_to_caps": true,
+    "caps_to_caps": true
+  },
+  "sink_size": 0,
+  "parallel_windows": 1
+}
+

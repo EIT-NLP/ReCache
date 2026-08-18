@@ -1,0 +1,21 @@
+{
+  "enable_capsule": true,
+  "window_size": 2048,
+  "designated": {
+    "compress_tool_names": true,
+    "compress_arg_names": true
+  },
+  "position": {
+    "per_tool_local_positions": false,
+    "enable_compression": false,
+    "tool_can_see_prefix": true,
+    "per_tool_self_attention": true
+  },
+  "capsule_token_source":"none",
+  "existing_token_position":"none",
+  "existing_token_n": 0,
+  "capsule_unit": "causal",
+  "sink_size": 0,
+  "parallel_windows": 1
+}
+

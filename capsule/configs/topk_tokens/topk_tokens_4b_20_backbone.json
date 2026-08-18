@@ -1,0 +1,144 @@
+{
+  "global_top_tokens": [
+    {
+      "rank": 1,
+      "token_id": 279,
+      "token": " the",
+      "appearanceCount": 229053,
+      "score_sum": 186021891.69375086
+    },
+    {
+      "rank": 2,
+      "token_id": 497,
+      "token": "\",",
+      "appearanceCount": 169723,
+      "score_sum": 9987127.859063663
+    },
+    {
+      "rank": 3,
+      "token_id": 2137,
+      "token": "},",
+      "appearanceCount": 131990,
+      "score_sum": 5807630.917351976
+    },
+    {
+      "rank": 4,
+      "token_id": 11,
+      "token": ",",
+      "appearanceCount": 97436,
+      "score_sum": 5621050.430670768
+    },
+    {
+      "rank": 5,
+      "token_id": 330,
+      "token": " \"",
+      "appearanceCount": 95609,
+      "score_sum": 3119677.001451865
+    },
+    {
+      "rank": 6,
+      "token_id": 10465,
+      "token": ".\",",
+      "appearanceCount": 49386,
+      "score_sum": 3155947.4537759423
+    },
+    {
+      "rank": 7,
+      "token_id": 788,
+      "token": "\":",
+      "appearanceCount": 45950,
+      "score_sum": 2055637.871443428
+    },
+    {
+      "rank": 8,
+      "token_id": 1688,
+      "token": "function",
+      "appearanceCount": 43484,
+      "score_sum": 18611040.237000175
+    },
+    {
+      "rank": 9,
+      "token_id": 5212,
+      "token": " {\"",
+      "appearanceCount": 40217,
+      "score_sum": 1241847.9792690426
+    },
+    {
+      "rank": 10,
+      "token_id": 3417,
+      "token": "}}",
+      "appearanceCount": 38203,
+      "score_sum": 3585353.47901009
+    },
+    {
+      "rank": 11,
+      "token_id": 9207,
+      "token": "\"}",
+      "appearanceCount": 21345,
+      "score_sum": 1360784.1730073392
+    },
+    {
+      "rank": 12,
+      "token_id": 1341,
+      "token": "\"]",
+      "appearanceCount": 19076,
+      "score_sum": 1043035.3003333807
+    },
+    {
+      "rank": 13,
+      "token_id": 1949,
+      "token": "Get",
+      "appearanceCount": 17687,
+      "score_sum": 908259.8802364543
+    },
+    {
+      "rank": 14,
+      "token_id": 13,
+      "token": ".",
+      "appearanceCount": 16693,
+      "score_sum": 1146243.9225900993
+    },
+    {
+      "rank": 15,
+      "token_id": 1189,
+      "token": ".\"",
+      "appearanceCount": 14657,
+      "score_sum": 714988.2547697276
+    },
+    {
+      "rank": 16,
+      "token_id": 5333,
+      "token": " API",
+      "appearanceCount": 13376,
+      "score_sum": 1051225.3533941954
+    },
+    {
+      "rank": 17,
+      "token_id": 38154,
+      "token": "}},",
+      "appearanceCount": 11324,
+      "score_sum": 937740.7706755102
+    },
+    {
+      "rank": 18,
+      "token_id": 14345,
+      "token": "\"},",
+      "appearanceCount": 10969,
+      "score_sum": 751475.4657617807
+    },
+    {
+      "rank": 19,
+      "token_id": 842,
+      "token": "_id",
+      "appearanceCount": 10668,
+      "score_sum": 920653.0719820261
+    },
+    {
+      "rank": 20,
+      "token_id": 30975,
+      "token": "\"}}",
+      "appearanceCount": 10230,
+      "score_sum": 622520.2547748089
+    }
+  ]
+}
