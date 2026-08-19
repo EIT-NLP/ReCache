@@ -77,7 +77,7 @@ echo "CAPSULE_CONFIG: $CAPSULE_CONFIG"
 echo "ENABLE_CAPSULE: $ENABLE_CAPSULE"
 echo "output_name: $output_name"
 
-DATA_DIR=../dataset/dataset_v1/train/train_49424.json
+DATA_DIR="${DATA_DIR:-../dataset/dataset_v1/train/train_49424.json}"
 MODEL_PATH=${MODEL_PATH:-/code/models/Qwen3-1.7B}
 
 DATA_BASENAME=$(basename "$DATA_DIR" .json)
