@@ -1,5 +1,6 @@
-# ReCache：Resource Reuse and Compression for Efficient Agentic Language Models
+# ReCache: Resource Reuse and Compression for Efficient Agentic Language Models
 
+[Code: EIT-NLP/ReCache](https://github.com/EIT-NLP/ReCache)
 
 ReCache is a framework for efficient agentic language models with repeatedly
 retrieved tool and skill schemas. It constructs reusable resource-level
@@ -21,20 +22,26 @@ ReCache contains three components:
   resource names, argument names and descriptions, together with a suffix
   token for semantic aggregation.
 
-## Results【TODO】
+## Results
 
-The reported results on the unified tool/skill evaluation are:
+Experiments are conducted on Qwen3-1.7B and Qwen3-4B with a unified benchmark
+of tool- and skill-use data, including in-distribution and resource-disjoint
+out-of-distribution tests.
 
-| Configuration | Inv-F1 | Efficiency result |
+| Configuration | Inv-F1 | Efficiency |
 | --- | ---: | --- |
-| Resource-wise attention | 82.3 vs. 82.4 full visibility | 3.655x TTFT speedup |
-| Full ReCache | -- | 55.24% less allocated KV-tensor memory; 1.423x faster attention |
+| Dense | 82.4 (in-domain) | Reference |
+| Resource-wise attention ($\Omega_{\mathrm{full}}$) | 82.3 (in-domain) | 3.655x TTFT speedup |
+| ReCache | 80.3 (in-domain), 60.8 (OOD) | 92.43% less allocated KV memory; 1.423x faster attention |
 
+ReCache retains 97.5% of dense invocation performance in-domain and 91.8% on
+unseen resources. Across increasing resource lengths, allocated resource KV
+memory is capped at approximately 0.03 GiB.
 
 ## Installation
 
 ```bash
-git clone https://github.com/fyyc/ReCache.git
+git clone https://github.com/EIT-NLP/ReCache.git
 cd ReCache
 
 python -m venv .venv
@@ -42,24 +49,28 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-For supervised training and DeepSpeed execution, also install:
-
-```bash
-pip install -r requirements-training.txt
-```
-
-Install a CUDA-enabled PyTorch build compatible with the target machine. Set
-the import paths once per shell:
+Set the import paths from the repository root:
 
 ```bash
 export PYTHONPATH="$PWD/capsule:$PWD/evaluation:$PWD:$PYTHONPATH"
 ```
 
+The repository expects the model weights and datasets to be supplied
+separately. The training dependencies include DeepSpeed and plotting support:
+
+```bash
+pip install -r requirements-training.txt
+```
+
 ## Training
 
-The main training entry point is `capsule/main/train.py`. The provided shell
-wrapper configures DeepSpeed, gradient checkpointing, evaluation, checkpoint
-saving, and the paper's capsule options. Run it from the `capsule` directory:
+Training is launched only through `capsule/train_config.sh`. The two model
+configurations are:
+
+- `capsule/configs/models/config_00.json`: dense baseline without ReCache.
+- `capsule/configs/models/config_recache.json`: final ReCache configuration.
+
+Run from the `capsule` directory and provide the model and dataset paths:
 
 ```bash
 cd capsule
@@ -67,61 +78,39 @@ cd capsule
 MODEL_PATH=/path/to/Qwen3-1.7B \
 DATA_DIR=/path/to/train.json \
 CUDA_VISIBLE_DEVICES=0,1 \
-./train_config_poc.sh configs/models/config_11_layer20_headgroup5_17b.json
+./train_config.sh configs/models/config_recache.json
 ```
 
-The training data should be in the ShareGPT-style format expected by the
-collators in `utils/data_conversion/`. The wrapper defaults to full-parameter
-training for Qwen3-1.7B and Qwen3-4B.
-
-```bash
-MODEL_PATH=/path/to/Qwen3-4B \
-DATA_DIR=/path/to/train.json \
-CUDA_VISIBLE_DEVICES=0,1,2,3 \
-./train_config_poc.sh configs/models/config_11_layer20_headgroup3_4b.json
-```
-
-Useful overrides include `NUM_TRAIN_EPOCHS`, `LEARNING_RATE`,
-`PER_DEVICE_TRAIN_BATCH_SIZE`, `GRADIENT_ACCUMULATION_STEPS`,
-`RESUME_FROM_CHECKPOINT`, and `TRAIN_BY_STEPS=1`. The script writes checkpoints
-under `capsule/data/outputs/` by default. Use `config_00.json` for the
-uncompressed baseline and the `config_11_*` files for resource compression
-settings.
+To train the dense baseline, replace the last argument with
+`configs/models/config_00.json`. The wrapper configures DeepSpeed, gradient
+checkpointing, evaluation, checkpoint saving, and the fixed training schedule
+used in the paper. Common overrides include `NUM_TRAIN_EPOCHS`,
+`LEARNING_RATE`, `RESUME_FROM_CHECKPOINT`, and `TRAIN_BY_STEPS=1`.
 
 ## Evaluation
 
-Evaluate a local checkpoint on a ShareGPT-format tool-use dataset from the
-repository root:
+Use `evaluation/eval.py` for tool-call and answer evaluation on a ShareGPT
+format dataset:
 
 ```bash
 python evaluation/eval.py \
   --dataset /path/to/test.json \
   --checkpoint_path /path/to/checkpoint \
-  --capsule_config_path capsule/configs/models/config_11_layer20_headgroup3_4b.json
+  --capsule_config_path capsule/configs/models/config_recache.json
 ```
 
-For loss-based out-of-domain evaluation, use:
-
-```bash
-python capsule/main/eval_ood.py \
-  --checkpoint /path/to/checkpoint \
-  --model_name_or_path /path/to/Qwen3-1.7B \
-  --capsule_config_path capsule/configs/models/config_11_layer20_headgroup5_17b.json \
-  --ood_eval_data /path/to/ood.json
-```
-
-`evaluation/` provides tool-call parsing, local/API model clients, invocation
-metrics, and multi-turn result aggregation. The structural contribution
-artifacts are under `capsule/analysis/selection_runs/`.
+The evaluation package provides ShareGPT parsing, local/API model clients,
+tool-call extraction, invocation metrics, and multi-turn result aggregation.
 
 ## Repository structure
 
 ```text
 capsule/
   src/                 ReCache attention, masking, Qwen3 model, and trainer
-  configs/             Model, pruning, position, and DeepSpeed configurations
-  main/                Training and out-of-domain evaluation entry points
-  analysis/            Selection results, efficiency data, and plotting tools
+  configs/models/      Dense and final ReCache configurations only
+  data/deepspeed/      DeepSpeed runtime configurations
+  main/train.py        Training entry point
+  train_config.sh      The only training launcher
 evaluation/             Dataset evaluation, parsers, clients, and metrics
 configs/                 Evaluation settings and logging helpers
 utils/                   ShareGPT data conversion and collators
@@ -135,8 +124,6 @@ requirements*.txt        Runtime and training dependencies
   title   = {ReCache: Resource Reuse and Compression for Efficient Agentic Language Models},
   author  = {Fang, Yichu and Wei, Sitong and Hu, Haozhe and Shen, Xiaoyu},
   year    = {2026},
-  note    = {Manuscript},
-  url     = {}
+  note    = {Manuscript}
 }
 ```
-
