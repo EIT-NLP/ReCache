@@ -30,9 +30,6 @@ The reported results on the unified tool/skill evaluation are:
 | Resource-wise attention | 82.3 vs. 82.4 full visibility | 3.655x TTFT speedup |
 | Full ReCache | -- | 55.24% less allocated KV-tensor memory; 1.423x faster attention |
 
-Raw datasets and model checkpoints are not included. The repository contains
-the implementation, configuration files, selection artifacts, and evaluation
-utilities needed to reproduce the experiments after supplying those paths.
 
 ## Installation
 
@@ -143,5 +140,3 @@ requirements*.txt        Runtime and training dependencies
 }
 ```
 
-The attention-mask and compact-attention components build on the project's
-earlier Activation Beacon implementation.
