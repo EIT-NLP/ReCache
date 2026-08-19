@@ -1,6 +1,4 @@
-deepspeed>=0.15
 fuzzywuzzy>=0.18
 jieba>=0.42
-matplotlib>=3.8
 modelscope>=1.20
 python-Levenshtein>=0.25
