@@ -15,13 +15,13 @@ ReCache contains three components:
 - **Resource-wise attention** encodes each resource independently and removes
   unnecessary attention between different resources.
 - **Structural routing** exposes resource KV states only to selected
-  layer--KV-head-group routes, chosen by their contribution to invocation
+  layer--KV head group routes, chosen by their contribution to invocation
   loss.
 - **Semantic pruning** retains invocation-critical schema fields, including
   resource names, argument names and descriptions, together with a suffix
   token for semantic aggregation.
 
-## Results
+## Results【TODO】
 
 The reported results on the unified tool/skill evaluation are:
 
