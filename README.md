@@ -1,6 +1,6 @@
-# ReCache: Resource Reuse and Compression for Efficient Agentic Language Models
+# ReCache: Efficient KV Cache Reuse and Compression for Tool-Augmented LLM Agents
 
-[Code: EIT-NLP/ReCache](https://github.com/EIT-NLP/ReCache)
+Paper: [arXiv:2608.19662](http://arxiv.org/abs/2608.19662)
 
 ReCache is a framework for efficient agentic language models with repeatedly
 retrieved tool and skill schemas. It constructs reusable resource-level
@@ -121,9 +121,10 @@ requirements*.txt        Runtime and training dependencies
 
 ```bibtex
 @article{fang2026recache,
-  title   = {ReCache: Resource Reuse and Compression for Efficient Agentic Language Models},
+  title   = {ReCache: Efficient KV Cache Reuse and Compression for Tool-Augmented LLM Agents},
   author  = {Fang, Yichu and Wei, Sitong and Hu, Haozhe and Shen, Xiaoyu},
+  journal = {arXiv preprint arXiv:2608.19662},
   year    = {2026},
-  note    = {Manuscript}
+  url     = {http://arxiv.org/abs/2608.19662}
 }
 ```
